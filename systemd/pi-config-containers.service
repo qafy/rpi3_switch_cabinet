@@ -1,0 +1,15 @@
+[Unit]
+Description=pi-config container stack (podman compose)
+Wants=network-online.target podman-user-wait-network-online.service
+After=network-online.target podman-user-wait-network-online.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@PROJECT_DIR@
+ExecStart=/usr/bin/podman compose up -d
+ExecStop=/usr/bin/podman compose stop
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

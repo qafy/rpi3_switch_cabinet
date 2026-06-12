@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>moathome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --surface: #ffffff;
+      --border: rgba(30, 28, 24, 0.1);
+      --text: #1c1917;
+      --muted: #78716c;
+      --accent: #0f766e;
+      --accent-dim: rgba(15, 118, 110, 0.08);
+      --glow: rgba(15, 118, 110, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-a {
+      width: 420px;
+      height: 420px;
+      background: var(--glow);
+      top: -120px;
+      right: -80px;
+      opacity: 0.9;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-b {
+      width: 300px;
+      height: 300px;
+      background: rgba(251, 191, 36, 0.15);
+      bottom: -60px;
+      left: -60px;
+      animation: drift 22s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      to { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(680px, 100%);
+    }
+
+    header {
+      margin-bottom: 2rem;
+      animation: rise 0.8s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 52ch;
+      line-height: 1.65;
+    }
+
+    .cards {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      animation: rise 0.8s ease both;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a.card { cursor: pointer; }
+
+    .card-arrow {
+      color: var(--muted);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    a.card:hover .card-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .section-title {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      animation: rise 0.8s 0.08s ease both;
+    }
+
+    .links { margin-bottom: 1.5rem; }
+
+    .card:nth-child(1) { animation-delay: 0.12s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.28s; }
+
+    .card:hover {
+      border-color: rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06);
+      transform: translateX(4px);
+    }
+
+    .card-label {
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-value {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    a.card .card-value {
+      color: var(--text);
+      opacity: 0.8;
+    }
+
+    .clock-block {
+      text-align: center;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--accent-dim) 100%);
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.05);
+      animation: rise 0.8s 0.36s ease both;
+    }
+
+    .clock {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .date {
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 1.75rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      animation: rise 0.8s 0.44s ease both;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <h1>moathome</h1>
+      <p class="intro">
+        Dashboard for the Raspberry Pi at moathome.duckdns.org.
+        Manage Zigbee devices, HomeKit accessories, and remote desktop access.
+      </p>
+    </header>
+
+    <p class="section-title">Services</p>
+    <section class="cards links" aria-label="Services">
+      <a class="card" href="/mqtt/">
+        <div>
+          <div class="card-label">Zigbee2MQTT</div>
+          <div class="card-value">
+            View and control Zigbee lights and sensors. Pair new devices,
+            check MQTT status, and browse the network map.
+          </div>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="card" href="/homebridge/">
+        <div>
+          <div class="card-label">Homebridge</div>
+          <div class="card-value">
+            Manage the HomeKit bridge, plugins, and accessories.
+            Control GPIO switches and monitor device status from the web UI.
+          </div>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="card" href="/remote/">
+        <div>
+          <div class="card-label">Guacamole</div>
+          <div class="card-value">
+            Open a remote desktop session to the Pi in your browser.
+            Useful for maintenance, configuration, and direct desktop access.
+          </div>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </a>
+    </section>
+
+    <section class="clock-block" aria-label="Local time">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="date">loading…</div>
+    </section>
+
+    <footer>
+      moathome.duckdns.org · nginx reverse proxy
+    </footer>
+  </main>
+
+  <script>
+    const tz = "Europe/Berlin";
+    const clockEl = document.getElementById("clock");
+    const dateEl = document.getElementById("date");
+
+    function tick() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleTimeString("en-GB", {
+        timeZone: tz,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+      dateEl.textContent = now.toLocaleDateString("en-GB", {
+        timeZone: tz,
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

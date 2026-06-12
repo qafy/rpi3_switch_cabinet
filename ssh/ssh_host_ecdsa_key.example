@@ -1,0 +1,6 @@
+# SSH host ECDSA private key (gitignored). This is not a real key.
+#
+# Generate on the Pi or after clone:
+#   ./ssh/generate-host-keys.sh
+# Or manually:
+#   ssh-keygen -t ecdsa -b 521 -f ssh/ssh_host_ecdsa_key -N ""

@@ -1,0 +1,17 @@
+{
+    "0x0017880108ca405f": {
+        "brightness": 214,
+        "state": "OFF",
+        "color_temp": 454,
+        "color_mode": "color_temp",
+        "update_available": true,
+        "linkquality": 144
+    },
+    "0x001788010871690b": {
+        "update_available": true,
+        "battery": 100,
+        "counter": 1,
+        "linkquality": 144,
+        "brightness": 255
+    }
+}

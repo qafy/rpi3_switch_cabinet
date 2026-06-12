@@ -1,0 +1,116 @@
+version: "69"
+services:
+  # https://hub.docker.com/r/linuxserver/duckdns
+  duckdns:
+    network_mode: host
+    image: lscr.io/linuxserver/duckdns:latest
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+      - SUBDOMAINS=${DUCKDNS_SUBDOMAIN}
+      - TOKEN=${DUCKDNS_TOKEN}
+      - UPDATE_IP=ipv6
+      - LOG_FILE=false
+    volumes:
+      - ./duckdns:/config
+
+  # https://hub.docker.com/_/nginx
+  httpd:
+    image: docker.io/nginx:1.27-alpine
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./httpd/conf/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./httpd/conf/conf.d:/etc/nginx/conf.d:ro
+      - ./httpd/site:/usr/share/nginx/html:ro
+      - ./httpd/certbot:/var/www/certbot:ro
+
+  # https://github.com/homebridge/homebridge-config-ui-x/wiki/Reverse-Proxy%3A-Nginx-and-SSL
+  # https://github.com/homebridge/homebridge/wiki/Install-Homebridge-on-Docker
+  # https://github.com/AlexGustafsson/homebridge-wol
+  # https://github.com/itavero/homebridge-z2m
+  # https://github.com/ebaauw/homebridge-rpi
+  homebridge:
+    image: docker.io/homebridge/homebridge:synology
+    pull_policy: newer
+    restart: always
+    network_mode: host
+    environment:
+      # Required for the UI Accessories tab (HAP control from the web UI)
+      HOMEBRIDGE_INSECURE: "1"
+      # Use host avahi-daemon via dbus (do not run a second mDNS stack in the container)
+      ENABLE_AVAHI: "0"
+    env_file:
+      - .env
+    volumes:
+      - ./homebridge:/homebridge
+    logging:
+      driver: json-file
+      options:
+        max-size: "10mb"
+        max-file: "1"
+
+  # https://hub.docker.com/_/eclipse-mosquitto/
+  mosquitto:
+    image: docker.io/eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  # https://www.zigbee2mqtt.io/guide/getting-started/
+  zigbee2mqtt:
+    image: ghcr.io/koenkk/zigbee2mqtt:2.11.0
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - mosquitto
+    group_add:
+      - keep-groups
+    security_opt:
+      - label=disable
+    devices:
+      - /dev/ttyACM0:/dev/ttyACM0
+    volumes:
+      - ./zigbee2mqtt:/app/data:U
+      - /run/udev:/run/udev:ro
+    environment:
+      - TZ=Europe/Berlin
+
+  # https://hub.docker.com/r/flcontainers/guacamole
+  guacamole:
+    image: docker.io/flcontainers/guacamole
+    restart: unless-stopped
+    network_mode: host
+    stop_grace_period: 30s
+    env_file:
+      - .env
+    environment:
+      GUACAMOLE_DB_HOST: localhost
+      GUACAMOLE_DB_PORT: "5432"
+      GUACAMOLE_DB_NAME: guacamole_db
+      GUACAMOLE_DB_USER: guacamole
+      EXTENSIONS: auth-header
+    entrypoint: ["/bin/sh", "/config/entrypoint.sh"]
+    volumes:
+      - ./guacamole:/config
+
+# https://hub.docker.com/r/dockurr/samba
+#   samba:
+#     image: dockurr/samba
+#     container_name: samba
+#     environment:
+#       NAME: "Data"
+#       USER: "samba"
+#       PASS: "secret"
+#     ports:
+#       - 445:445
+#     volumes:
+#       - ./samba:/storage
+#     restart: always
+

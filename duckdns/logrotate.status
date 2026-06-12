@@ -1,0 +1,2 @@
+logrotate state -- version 2
+"/config/duck.log" 2026-6-5-17:0:0

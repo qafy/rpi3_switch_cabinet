@@ -1,0 +1,95 @@
+{
+    "bridge": {
+        "name": "Homebridge 0583",
+        "username": "0E:CC:97:8C:72:A4",
+        "port": 51486,
+        "pin": "967-86-444",
+        "advertiser": "ciao",
+        "bind": [
+            "wlan0"
+        ]
+    },
+    "accessories": [
+        {
+            "manufacturer": "homebridge-wol",
+            "model": "NetworkDevice",
+            "startCommandTimeout": 0,
+            "wakeGraceTime": 45,
+            "wakeCommandTimeout": 0,
+            "shutdownGraceTime": 15,
+            "shutdownCommandTimeout": 0,
+            "logLevel": "Info",
+            "returnEarly": false,
+            "name": "PC Boot",
+            "mac": "78:24:af:33:5d:42",
+            "startCommand": "etherwake",
+            "pingCommand": "ping -c 4 10.0.0.2",
+            "pingInterval": 2,
+            "pingCommandTimeout": 2,
+            "accessory": "NetworkDevice"
+        }
+    ],
+    "platforms": [
+        {
+            "name": "Config",
+            "platform": "config",
+            "port": 8581,
+            "accessoryControl": {
+                "debug": true
+            },
+            "auth": "none",
+            "log": {
+                "maxSize": 1000
+            }
+        },
+        {
+            "platform": "zigbee2mqtt",
+            "mqtt": {
+                "base_topic": "zigbee2mqtt",
+                "server": "mqtt://127.0.0.1:1883",
+                "reject_unauthorized": false,
+                "keepalive": 60,
+                "version": 4
+            },
+            "defaults": {
+                "converters": {
+                    "light": {
+                        "request_brightness": false
+                    }
+                }
+            }
+        },
+        {
+            "name": "RPi",
+            "hosts": [
+                {
+                    "host": "127.0.1.1:8889",
+                    "name": "raspberrypi",
+                    "hidden": false,
+                    "noFan": false,
+                    "noPowerLed": false,
+                    "noSmokeSensor": false,
+                    "usbPower": false,
+                    "devices": [
+                        {
+                            "device": "switch",
+                            "name": "PC",
+                            "gpio": 17,
+                            "reversed": true,
+                            "duration": true
+                        },
+                        {
+                            "device": "switch",
+                            "name": "Tischlampe",
+                            "gpio": 18,
+                            "reversed": true,
+                            "duration": true
+                        }
+                    ]
+                }
+            ],
+            "platform": "RPi"
+        }
+    ],
+    "disabledPlugins": []
+}

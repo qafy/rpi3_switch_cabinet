@@ -1,0 +1,8 @@
+enable-clipboard-integration: true
+postgresql-hostname: ${GUACAMOLE_DB_HOST}
+postgresql-port: ${GUACAMOLE_DB_PORT}
+postgresql-database: ${GUACAMOLE_DB_NAME}
+postgresql-username: ${GUACAMOLE_DB_USER}
+postgresql-password: ${GUACAMOLE_DB_PASSWORD}
+# HTTP header auth (nginx sets Remote-User; JDBC extension supplies connections)
+http-auth-header: Remote-User

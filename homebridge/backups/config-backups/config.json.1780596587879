@@ -1,0 +1,77 @@
+{
+    "bridge": {
+        "name": "Homebridge 0583",
+        "username": "0E:CC:97:8C:72:A4",
+        "port": 51486,
+        "pin": "967-86-444",
+        "advertiser": "bonjour-hap",
+        "bind": [
+            "wlan0"
+        ]
+    },
+    "accessories": [
+        {
+            "name": "My NetworkDevice",
+            "manufacturer": "homebridge-wol",
+            "model": "NetworkDevice",
+            "pingInterval": 2,
+            "pingsToChange": 5,
+            "pingTimeout": 1,
+            "pingCommandTimeout": 0,
+            "startCommandTimeout": 0,
+            "wakeGraceTime": 45,
+            "wakeCommandTimeout": 0,
+            "shutdownGraceTime": 15,
+            "shutdownCommandTimeout": 0,
+            "logLevel": "Info",
+            "returnEarly": false,
+            "accessory": "NetworkDevice"
+        }
+    ],
+    "platforms": [
+        {
+            "name": "Config",
+            "port": 8581,
+            "platform": "config"
+        },
+        {
+            "mqtt": {
+                "base_topic": "zigbee2mqtt",
+                "server": "mqtt://localhost:1883",
+                "reject_unauthorized": false,
+                "keepalive": 60,
+                "version": 4,
+                "disable_qos": false
+            },
+            "log": {
+                "debug_as_info": false,
+                "mqtt_publish": "debug"
+            },
+            "defaults": {
+                "exclude": false,
+                "ignore_availability": false,
+                "ignore_z2m_online": false,
+                "converters": {
+                    "light": {
+                        "request_brightness": false
+                    }
+                }
+            },
+            "exclude_grouped_devices": false,
+            "devices": [
+                {
+                    "exclude": false,
+                    "ignore_availability": false,
+                    "ignore_z2m_online": false,
+                    "converters": {
+                        "light": {
+                            "request_brightness": false
+                        }
+                    }
+                }
+            ],
+            "platform": "zigbee2mqtt"
+        }
+    ],
+    "disabledPlugins": []
+}

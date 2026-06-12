@@ -1,0 +1,71 @@
+{
+    "mohome": [
+        {
+            "name": "Default Room",
+            "services": [
+                {
+                    "uniqueId": "b5d9f1c7b67a083869667fbbecd4fc26129e154a339c19a9acf043d8529d862e",
+                    "aid": 10,
+                    "iid": 8,
+                    "uuid": "00000049-0000-1000-8000-0026BB765291"
+                },
+                {
+                    "uniqueId": "ac9850b44e398dab5b2c0a1c62b13913665c2f8b5714f967cb67fc81543cc68b",
+                    "aid": 3,
+                    "iid": 9,
+                    "uuid": "00000043-0000-1000-8000-0026BB765291",
+                    "onDashboard": true
+                },
+                {
+                    "uniqueId": "6932906e615854a901a3cb40f1cf3d60ef1c854cf5dd9290fc91b28cbc889c65",
+                    "aid": 4,
+                    "iid": 8,
+                    "uuid": "00000049-0000-1000-8000-0026BB765291",
+                    "onDashboard": true
+                },
+                {
+                    "uniqueId": "f0b27f151681fa81254b0dfd50d5b2f18d4a6490ce63baaefb469ff454f3f4c3",
+                    "aid": 5,
+                    "iid": 8,
+                    "uuid": "00000049-0000-1000-8000-0026BB765291",
+                    "onDashboard": true
+                },
+                {
+                    "uniqueId": "aaadcbfe2662309f5da2d3c5c86e1731cf84f57f73cc961ecd19dd8e4ceef9c5",
+                    "aid": 9,
+                    "iid": 9,
+                    "uuid": "00000089-0000-1000-8000-0026BB765291",
+                    "hidden": true
+                },
+                {
+                    "uniqueId": "08e0c510741da15ee6faccba0e344575ec853bd7e3f409c7a7f2dbf618af9ee9",
+                    "aid": 9,
+                    "iid": 13,
+                    "uuid": "00000089-0000-1000-8000-0026BB765291",
+                    "hidden": true
+                },
+                {
+                    "uniqueId": "c5f0cb389868ff45da5e836f1dc678e740c22b54feefd0b48b9e85e09b6a2d71",
+                    "aid": 9,
+                    "iid": 17,
+                    "uuid": "00000089-0000-1000-8000-0026BB765291",
+                    "hidden": true
+                },
+                {
+                    "uniqueId": "de7167f967246cfc9699b99c7010168e3fe614ea5f0203cc23acef77633d01dc",
+                    "aid": 9,
+                    "iid": 21,
+                    "uuid": "00000089-0000-1000-8000-0026BB765291",
+                    "hidden": true
+                },
+                {
+                    "uniqueId": "f267d35031814d6baef44e6d3fbbded434d06e91722e6cead75bf8f41dcdf208",
+                    "aid": 9,
+                    "iid": 25,
+                    "uuid": "00000096-0000-1000-8000-0026BB765291",
+                    "hidden": true
+                }
+            ]
+        }
+    ]
+}

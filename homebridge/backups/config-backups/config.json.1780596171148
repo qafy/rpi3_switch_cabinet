@@ -1,0 +1,21 @@
+{
+    "bridge": {
+        "name": "Homebridge 0583",
+        "username": "0E:CC:97:8C:72:A4",
+        "port": 51486,
+        "pin": "967-86-444",
+        "advertiser": "bonjour-hap",
+        "bind": [
+            "wlan0"
+        ]
+    },
+    "accessories": [],
+    "platforms": [
+        {
+            "name": "Config",
+            "port": 8581,
+            "platform": "config"
+        }
+    ],
+    "disabledPlugins": []
+}

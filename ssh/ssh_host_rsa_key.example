@@ -1,0 +1,8 @@
+# SSH host RSA private key (gitignored). This is not a real key.
+#
+# Generate on the Pi or after clone:
+#   ./ssh/generate-host-keys.sh
+# Or manually:
+#   ssh-keygen -t rsa -b 4096 -f ssh/ssh_host_rsa_key -N ""
+#
+# setup.sh copies ssh_host_*_key into /etc/ssh/ on first install.

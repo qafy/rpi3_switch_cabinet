@@ -1,0 +1,43 @@
+[2026-06-05 16:17:17] info: 	z2m: Logging to console, file (filename: log.log)
+[2026-06-05 16:17:17] info: 	z2m: Starting Zigbee2MQTT version 2.11.0 (commit #2b5a670ba219e18f5f77f6a038c8de444b87783d
+)
+[2026-06-05 16:17:17] info: 	z2m: Starting zigbee-herdsman (10.1.0)
+[2026-06-05 16:17:18] info: 	zh:adapter:discovery: Matched adapter=ember path=/dev/ttyACM0, score=4
+[2026-06-05 16:17:18] info: 	zh:ember: Using default stack config.
+[2026-06-05 16:17:18] info: 	zh:ember: ======== Ember Adapter Starting ========
+[2026-06-05 16:17:18] info: 	zh:ember:ezsp: ======== EZSP starting ========
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash: ======== ASH Adapter reset ========
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash: RTS/CTS config is off, enabling software flow control.
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash: ASH COUNTERS since last clear:
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Total frames: RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Cancelled   : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   DATA frames : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   DATA bytes  : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Retry frames: RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   ACK frames  : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   NAK frames  : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   nRdy frames : RX=0, TX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   CRC errors      : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Comm errors     : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Length < minimum: RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Length > maximum: RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Bad controls    : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Bad lengths     : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Bad ACK numbers : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Out of buffers  : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Retry dupes     : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   Out of sequence : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash:   ACK timeouts    : RX=0
+[2026-06-05 16:17:18] info: 	zh:ember:uart:ash: ======== ASH stopped ========
+[2026-06-05 16:17:18] error: 	zh:ember:uart:ash: Failed to init port with error Error: Error: Permission denied, cannot open /dev/ttyACM0
+[2026-06-05 16:17:18] error: 	z2m: Error while starting zigbee-herdsman
+[2026-06-05 16:17:18] error: 	z2m: Failed to start zigbee-herdsman
+[2026-06-05 16:17:18] error: 	z2m: Check https://www.zigbee2mqtt.io/guide/installation/20_zigbee2mqtt-fails-to-start_crashes-runtime.html for possible solutions
+[2026-06-05 16:17:18] error: 	z2m: Exiting...
+[2026-06-05 16:17:18] error: 	z2m: Error: Failed to start EZSP layer with status=HOST_FATAL_ERROR.
+    at EmberAdapter.initEzsp (/app/node_modules/.pnpm/zigbee-herdsman@10.1.0/node_modules/zigbee-herdsman/src/adapter/ember/adapter/emberAdapter.ts:666:19)
+    at EmberAdapter.start (/app/node_modules/.pnpm/zigbee-herdsman@10.1.0/node_modules/zigbee-herdsman/src/adapter/ember/adapter/emberAdapter.ts:1538:24)
+    at Controller.start (/app/node_modules/.pnpm/zigbee-herdsman@10.1.0/node_modules/zigbee-herdsman/src/controller/controller.ts:146:29)
+    at Zigbee.start (/app/lib/zigbee.ts:70:27)
+    at Controller.start (/app/lib/controller.ts:117:29)
+    at start (/app/index.js:156:5)

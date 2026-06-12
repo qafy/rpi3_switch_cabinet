@@ -1,0 +1,6 @@
+# SSH host Ed25519 private key (gitignored). This is not a real key.
+#
+# Generate on the Pi or after clone:
+#   ./ssh/generate-host-keys.sh
+# Or manually:
+#   ssh-keygen -t ed25519 -f ssh/ssh_host_ed25519_key -N ""

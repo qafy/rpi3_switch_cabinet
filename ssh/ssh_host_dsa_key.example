@@ -1,0 +1,6 @@
+# SSH host DSA private key (gitignored, deprecated). This is not a real key.
+#
+# Only needed for very old SSH clients. Prefer Ed25519/ECDSA/RSA.
+#   GENERATE_DSA_HOST_KEY=1 ./ssh/generate-host-keys.sh
+# Or manually:
+#   ssh-keygen -t dsa -b 1024 -f ssh/ssh_host_dsa_key -N ""

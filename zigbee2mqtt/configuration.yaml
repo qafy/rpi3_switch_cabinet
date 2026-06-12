@@ -1,0 +1,37 @@
+homeassistant:
+  enabled: false
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://127.0.0.1:1883
+serial:
+  port: /dev/ttyACM0
+  adapter: ezsp
+advanced:
+  network_key:
+    - 105
+    - 173
+    - 149
+    - 125
+    - 11
+    - 33
+    - 193
+    - 219
+    - 245
+    - 241
+    - 109
+    - 200
+    - 185
+    - 145
+    - 189
+    - 2
+  log_level: info
+frontend:
+  enabled: true
+  port: 8082
+devices:
+  '0x001788010871690b':
+    friendly_name: '0x001788010871690b'
+  '0x0017880108ca405f':
+    friendly_name: Bettlampe
+groups: {}
+version: 5

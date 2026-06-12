@@ -1,0 +1,30 @@
+.env
+fritzbox/.env
+guacamole/guacamole/guacamole.properties
+
+# Guacamole runtime (track guacamole/backups/guacamole_db.sql instead)
+guacamole/postgres/
+guacamole/guacamole/extensions/
+guacamole/guacamole/extensions-available/
+guacamole/guacamole/lib/
+guacamole/guacamole/schema/
+guacamole/db_check/
+
+# Mosquitto runtime data (generated at runtime)
+mosquitto/data/
+mosquitto/log/
+
+# Homebridge runtime / install artifacts
+homebridge/node_modules/
+homebridge/package-lock.json
+homebridge/homebridge.log
+homebridge/auth.json
+homebridge/.uix-secrets
+
+# SSH host keys and authorized_keys (copy from .example or run ssh/generate-host-keys.sh)
+ssh/ssh_host_*_key
+ssh/ssh_host_*_key.pub
+ssh/.ssh/authorized_keys
+!ssh/ssh_host_*_key.example
+!ssh/ssh_host_*_key.pub.example
+!ssh/.ssh/authorized_keys.example

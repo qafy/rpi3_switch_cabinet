@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "homebridge": "2.0.2",
+    "homebridge-rpi": "2.0.4",
+    "homebridge-wol": "7.0.0",
+    "homebridge-z2m": "1.11.0"
+  }
+}
